@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load dinheiro %}
+{% block titulo %}Carrinho{% endblock %}
+{% block conteudo %}
+{% if itens %}
+<h1>Carrinho</h1>
+<ul class="itens">
+  {% for item in itens %}
+  <li class="item">
+    {% if item.variacao.produto.imagem %}<img src="{{ item.variacao.produto.imagem.url }}" alt="" width="72" height="72">{% endif %}
+    <div class="item-nome">
+      <a href="{{ item.variacao.produto.get_absolute_url }}">{{ item.variacao.produto }}</a>
+      <small>{{ item.variacao.nome }}, {{ item.variacao.preco_atual|reais }} cada</small>
+    </div>
+    <form class="item-quantidade" method="post" action="{% url 'carrinho:alterar' %}">
+      {% csrf_token %}
+      <input type="hidden" name="variacao" value="{{ item.variacao.pk }}">
+      <input class="form-control" type="number" name="quantidade" value="{{ item.quantidade }}" min="0" max="99" aria-label="Quantidade de {{ item.variacao }}">
+      <button class="btn btn-outline-secondary btn-sm">Atualizar</button>
+      <button class="btn btn-link btn-sm" name="quantidade" value="0" formnovalidate aria-label="Remover {{ item.variacao }}">Remover</button>
+    </form>
+    <strong class="item-valor">{{ item.subtotal|reais }}</strong>
+  </li>
+  {% endfor %}
+</ul>
+<div class="fechamento">
+  <p>Total <strong>{{ total|reais }}</strong></p>
+  <a class="btn btn-primary btn-lg" href="{% url 'pedido:novo' %}">Finalizar compra</a>
+</div>
+{% else %}
+<section class="vazio">
+  <h1>Seu carrinho está vazio</h1>
+  <a class="btn btn-primary" href="{% url 'produto:lista' %}">Ver produtos</a>
+</section>
+{% endif %}
+{% endblock %}
