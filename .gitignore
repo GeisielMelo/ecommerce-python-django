@@ -1,2 +1,14 @@
+.venv/
 venv/
+__pycache__/
+*.pyc
+.ruff_cache/
 .mypy_cache/
+.env
+*.sqlite3
+*.sqlite3-journal
+/media/
+/staticfiles/
+.vscode/
+.idea/
+.DS_Store
