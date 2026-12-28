@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block conteudo %}
+<section class="formulario">
+  <h1>{% block cabecalho %}{% endblock %}</h1>
+  {% block introducao %}{% endblock %}
+  <form method="post">
+    {% csrf_token %}
+    {% for formulario in formularios %}{{ formulario|crispy }}{% empty %}{{ form|crispy }}{% endfor %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="btn btn-primary btn-lg">{% block botao %}Salvar{% endblock %}</button>
+  </form>
+  {% block depois %}{% endblock %}
+</section>
+{% endblock %}
