@@ -1,0 +1,34 @@
+name: smart-e-com
+
+x-loja: &loja
+  image: smart-e-com
+  init: true
+  restart: unless-stopped
+  environment:
+    SECRET_KEY: local-key-change-me
+    DEBUG: "true"
+  volumes:
+    - dados:/data
+
+services:
+  loja:
+    <<: *loja
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000')"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      start_interval: 1s
+
+  pedidos-vencidos:
+    <<: *loja
+    command: sh -c "while true; do python manage.py cancelar_pedidos_vencidos; sleep 60; done"
+    depends_on:
+      loja:
+        condition: service_healthy
+
+volumes:
+  dados:

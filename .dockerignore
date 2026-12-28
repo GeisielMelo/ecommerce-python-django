@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!manage.py
+!loja/
+!produto/
+!carrinho/
+!pedido/
+!avaliacao/
+!perfil/
+!demonstracao/
+!static/
+!templates/
+**/__pycache__/
+**/tests.py
