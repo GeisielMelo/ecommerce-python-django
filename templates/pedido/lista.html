@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load dinheiro %}
+{% block titulo %}Pedidos{% endblock %}
+{% block conteudo %}
+<h1>Seus pedidos</h1>
+{% if pedidos %}
+<ul class="itens">
+  {% for pedido in pedidos %}
+  <li class="item">
+    <div class="item-nome"><a href="{{ pedido.get_absolute_url }}">{{ pedido }}</a><small>{{ pedido.criado_em|date:'d/m/Y H:i' }}</small></div>
+    <span class="status status-{{ pedido.status }}">{{ pedido.get_status_display }}</span>
+    <strong class="item-valor">{{ pedido.total|reais }}</strong>
+  </li>
+  {% endfor %}
+</ul>
+{% include 'parciais/paginas.html' %}
+{% else %}
+<p>Você ainda não fez pedidos.</p>
+{% endif %}
+{% endblock %}

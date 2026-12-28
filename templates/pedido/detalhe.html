@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags dinheiro %}
+{% block titulo %}{{ pedido }}{% endblock %}
+{% block conteudo %}
+<h1>{{ pedido }} <span class="status status-{{ pedido.status }}">{{ pedido.get_status_display }}</span></h1>
+<div class="colunas">
+  <section>
+    <h2>Produtos</h2>
+    <ul class="itens">
+      {% for item in pedido.itens.all %}
+      <li class="item">
+        <div class="item-nome">{{ item.descricao }}<small>{{ item.quantidade }}x {{ item.preco|reais }}</small>
+          {% if pedido.foi_entregue and item.variacao %}<a href="{% url 'avaliacao:avaliar' item.variacao.produto.slug %}">Avaliar produto</a>{% endif %}
+        </div>
+        <strong class="item-valor">{{ item.subtotal|reais }}</strong>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="total">Total <strong>{{ pedido.total|reais }}</strong></p>
+    <h2>Entrega</h2>
+    <p>{{ pedido.entrega|linebreaksbr }}</p>
+  </section>
+  <section class="painel">
+    {% if pedido.pode_ser_pago %}
+    <h2>Pagamento</h2>
+    <p>Pague até {{ pedido.pagar_ate|date:'H:i' }} para garantir os produtos. O pagamento é simulado: nenhum dado de cartão é pedido.</p>
+    <form method="post" action="{% url 'pedido:pagar' pedido.pk %}">
+      {% csrf_token %}{{ form|crispy }}
+      <button class="btn btn-primary btn-lg w-100">Pagar {{ pedido.total|reais }}</button>
+    </form>
+    {% elif pedido.foi_enviado %}
+    <h2>A caminho</h2>
+    <p>Confirme quando o pedido chegar para poder avaliar os produtos.</p>
+    <form method="post" action="{% url 'pedido:confirmar_entrega' pedido.pk %}">{% csrf_token %}<button class="btn btn-primary btn-lg w-100">Recebi o pedido</button></form>
+    {% else %}
+    <h2>Situação</h2>
+    <p>{{ pedido.get_status_display }}.</p>
+    {% endif %}
+    {% if pedido.pode_ser_cancelado %}
+    <form class="mt-3" method="post" action="{% url 'pedido:cancelar' pedido.pk %}">{% csrf_token %}<button class="btn btn-outline-danger w-100">Cancelar pedido</button></form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
