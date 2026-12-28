@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block titulo %}Avaliar {{ produto.nome }}{% endblock %}
+{% block conteudo %}
+<section class="formulario">
+  <h1>Avaliar {{ produto.nome }}</h1>
+  <form method="post">{% csrf_token %}{{ form|crispy }}<button class="btn btn-primary">Publicar avaliação</button></form>
+</section>
+{% endblock %}
