@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ produto.nome }}{% endblock %}
+{% block conteudo %}
+<article class="detalhe">
+  {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" width="800" height="800">{% endif %}
+  <div>
+    <h1>{{ produto.nome }}</h1>
+    {% if nota_media %}<p class="nota-media"><a href="#avaliacoes">Nota {{ nota_media|floatformat:1 }} em {{ avaliacoes|length }} avaliaç{{ avaliacoes|length|pluralize:'ão,ões' }}</a></p>{% endif %}
+    <p class="lead">{{ produto.descricao_curta }}</p>
+
+    <form method="post" action="{% url 'carrinho:adicionar' %}">
+      {% csrf_token %}
+      <fieldset class="variacoes">
+        <legend>Escolha uma opção</legend>
+        {% for variacao in produto.variacoes.all %}
+        <label class="variacao">
+          <input type="radio" name="variacao" value="{{ variacao.pk }}" required {% if not variacao.estoque %}disabled{% elif variacao == produto.oferta %}checked{% endif %}>
+          <span class="variacao-nome">{{ variacao.nome }}<small>{% if variacao.estoque %}{{ variacao.estoque }} em estoque{% else %}Esgotado{% endif %}</small></span>
+          <span>{% include 'parciais/preco.html' %}</span>
+        </label>
+        {% endfor %}
+      </fieldset>
+      <div class="comprar">
+        <label for="quantidade">Quantidade</label>
+        <input class="form-control" id="quantidade" type="number" name="quantidade" value="1" min="1" max="99" required>
+        <button class="btn btn-primary btn-lg">Adicionar ao carrinho</button>
+      </div>
+    </form>
+    <div class="descricao">{{ produto.descricao_longa|linebreaks }}</div>
+  </div>
+</article>
+
+<section class="avaliacoes" id="avaliacoes">
+  <h2>Avaliações</h2>
+  {% for avaliacao in avaliacoes %}
+  <div class="avaliacao">
+    <strong>Nota {{ avaliacao.nota }}</strong> <span class="text-secondary">{{ avaliacao.usuario.first_name }}, {{ avaliacao.criada_em|date:'d/m/Y' }}</span>
+    {{ avaliacao.comentario|linebreaks }}
+  </div>
+  {% empty %}
+  <p>Ainda sem avaliações. Quem compra e recebe o produto pode avaliar.</p>
+  {% endfor %}
+</section>
+{% endblock %}

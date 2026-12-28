@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block titulo %}{% if termo %}Busca por {{ termo }}{% else %}Produtos{% endif %}{% endblock %}
+{% block conteudo %}
+<h1>{% if termo %}Resultados para “{{ termo }}”{% else %}Produtos{% endif %}</h1>
+<div class="vitrine">
+  {% for produto in produtos %}
+  <a class="produto" href="{{ produto.get_absolute_url }}">
+    {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="" width="400" height="400" loading="lazy">{% endif %}
+    <h2>{{ produto.nome }}</h2>
+    <p>{{ produto.descricao_curta }}</p>
+    <div>{% include 'parciais/preco.html' with variacao=produto.oferta %}</div>
+  </a>
+  {% empty %}
+  <p>Nenhum produto encontrado.</p>
+  {% endfor %}
+</div>
+{% include 'parciais/paginas.html' %}
+{% endblock %}
