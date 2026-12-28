@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block titulo %}Página não encontrada{% endblock %}
+{% block conteudo %}
+<section class="vazio">
+  <h1>Página não encontrada</h1>
+  <p>O endereço mudou ou nunca existiu.</p>
+  <a class="btn btn-primary" href="{% url 'produto:lista' %}">Ver produtos</a>
+</section>
+{% endblock %}

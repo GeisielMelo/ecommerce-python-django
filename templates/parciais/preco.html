@@ -1,0 +1,2 @@
+{% load dinheiro %}
+<span class="preco">{{ variacao.preco_atual|reais }}</span>{% if variacao.preco_promocional %} <s class="preco-antigo">{{ variacao.preco|reais }}</s>{% endif %}

@@ -1,0 +1,11 @@
+{% if is_paginated %}
+<nav aria-label="Páginas">
+  <ul class="pagination justify-content-center">
+    {% for numero in page_obj.paginator.page_range %}
+    <li class="page-item {% if numero == page_obj.number %}active{% endif %}">
+      <a class="page-link" href="{% querystring page=numero %}">{{ numero }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
