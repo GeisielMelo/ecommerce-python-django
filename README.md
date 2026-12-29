@@ -61,11 +61,16 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-python manage.py preparar_demonstracao
-python manage.py runserver
 ```
 
 On Windows, activate the environment with `.venv\Scripts\activate`.
+
+In `.env`, set `SECRET_KEY` to any long random text and `DEBUG` to `true`. Then create the sample products and start the store:
+
+```bash
+python manage.py preparar_demonstracao
+python manage.py runserver
+```
 
 Docker cancels overdue orders every minute and returns their units to stock. Without it, schedule `python manage.py cancelar_pedidos_vencidos`.
 

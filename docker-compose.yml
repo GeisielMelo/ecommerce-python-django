@@ -5,7 +5,7 @@ x-loja: &loja
   init: true
   restart: unless-stopped
   environment:
-    SECRET_KEY: local-key-change-me
+    SECRET_KEY: ${SECRET_KEY:-local-key-change-me}
     DEBUG: "true"
   volumes:
     - dados:/data
